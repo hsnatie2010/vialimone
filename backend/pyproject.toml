@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "vialimone-api"
+version = "0.1.0"
+description = "Menu and ordering API for the Vialimone lemonade and gelato shop"
+authors = ["Vialimone"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.115.0"
+uvicorn = { extras = ["standard"], version = "^0.30.6" }
+sqlalchemy = "^2.0.34"
+pydantic = "^2.9.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.2"
+httpx = "^0.27.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
