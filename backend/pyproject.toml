@@ -1,3 +1,9 @@
+[project]
+name = "vialimone-api"
+version = "0.1.0"
+description = "Menu and ordering API for the Vialimone lemonade and gelato shop"
+requires-python = ">=3.10"
+
 [tool.poetry]
 name = "vialimone-api"
 version = "0.1.0"
