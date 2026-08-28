@@ -4,8 +4,10 @@ import '../sections/about_section.dart';
 import '../sections/hero_section.dart';
 import '../sections/menu_section.dart';
 import '../sections/visit_section.dart';
+import '../state/app_scope.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
+import '../widgets/cart_sheet.dart';
 import '../widgets/vialimone_nav_bar.dart';
 
 /// Homepage: navbar plus the four scrollable sections.
@@ -55,6 +57,8 @@ class _HomePageState extends State<HomePage> {
         activeIndex: _activeIndex,
         onDestinationSelected: _scrollTo,
         onMenuPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
+        onCartPressed: () => CartSheet.show(context),
+        cartCount: AppScope.cartOf(context).itemCount,
       ),
       endDrawer: compact ? _buildDrawer(context) : null,
       bottomNavigationBar: compact
@@ -97,7 +101,7 @@ class _HomePageState extends State<HomePage> {
             SliverToBoxAdapter(
               child: KeyedSubtree(
                 key: _sectionKeys[1],
-                child: const MenuSection(),
+                child: MenuSection(onOpenCart: () => CartSheet.show(context)),
               ),
             ),
             SliverToBoxAdapter(

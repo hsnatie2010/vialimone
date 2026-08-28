@@ -12,12 +12,16 @@ class VialimoneNavBar extends StatelessWidget implements PreferredSizeWidget {
     required this.activeIndex,
     required this.onDestinationSelected,
     required this.onMenuPressed,
+    required this.onCartPressed,
+    required this.cartCount,
   });
 
   final List<String> destinations;
   final int activeIndex;
   final ValueChanged<int> onDestinationSelected;
   final VoidCallback onMenuPressed;
+  final VoidCallback onCartPressed;
+  final int cartCount;
 
   @override
   Size get preferredSize => const Size.fromHeight(72);
@@ -44,6 +48,7 @@ class VialimoneNavBar extends StatelessWidget implements PreferredSizeWidget {
                   children: <Widget>[
                     const _Wordmark(),
                     const Spacer(),
+                    _CartButton(count: cartCount, onPressed: onCartPressed),
                     if (compact)
                       IconButton(
                         onPressed: onMenuPressed,
@@ -59,7 +64,8 @@ class VialimoneNavBar extends StatelessWidget implements PreferredSizeWidget {
                         ),
                       const SizedBox(width: 12),
                       FilledButton(
-                        onPressed: () => _showComingSoon(context),
+                        onPressed: () =>
+                            onDestinationSelected(destinations.indexOf('Menu')),
                         style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
@@ -78,10 +84,24 @@ class VialimoneNavBar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
   }
+}
 
-  static void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Online ordering is coming soon.')),
+class _CartButton extends StatelessWidget {
+  const _CartButton({required this.count, required this.onPressed});
+
+  final int count;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onPressed,
+      tooltip: 'View your order',
+      icon: Badge(
+        isLabelVisible: count > 0,
+        label: Text('$count'),
+        child: const Icon(Icons.shopping_bag_outlined),
+      ),
     );
   }
 }
